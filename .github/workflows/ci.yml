@@ -1,0 +1,21 @@
+name: Build & Verify
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install toolchain
+        run: sudo apt-get update && sudo apt-get install -y clang lld llvm
+
+      - name: Build all bare-metal architectures
+        run: make all-arch
+
+      - name: Verify embedded NEAT champion blob
+        run: make verify-nn
