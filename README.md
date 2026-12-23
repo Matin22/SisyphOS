@@ -17,8 +17,8 @@
 ## Highlights
 
 - **Bare-metal freestanding C++20** — no libc, no heap, no SFML/SDL, no host OS underneath.
-- **Three architectures, one core** — `core/` (~90% of the kernel) compiles cleanly for `riscv64`, `aarch64`, and `x86_64` behind a minimal `hal.hpp` interface.
-- **Zero-library NEAT trainer** — pure C++20 neuroevolution (`trainer/`) reuses the exact same `Track` and `Car` physics for 1:1 parity, exporting a 452-byte topology blob (`assets/champion.neat`) embedded straight into `.rodata`.
+- **Three architectures, one core** — `src/core/` (~90% of the kernel) compiles cleanly for `riscv64`, `aarch64`, and `x86_64` behind a minimal `hal.hpp` interface.
+- **Zero-library NEAT trainer** — pure C++20 neuroevolution (`src/trainer/`) reuses the exact same `Track` and `Car` physics for 1:1 parity, exporting a 452-byte topology blob (`assets/champion.neat`) embedded straight into `.rodata`.
 - **Oscilloscope CRT renderer** — 800×600 `ramfb` framebuffer with 64-bit SWAR phosphor trails, amber drift highlights, 7-ray lidar sensors, and a live neural topology overlay.
 
 ## Quick Start
@@ -63,10 +63,11 @@ make verify-nn             # verify the existing champion blob
 ## Project Layout
 
 ```text
-core/       Portable freestanding C++20 (gfx, math, track, car, neat_rt, main)
-drivers/    Shared bare-metal drivers (ramfb, virtio_kbd)
-arch/       Per-CPU boot stubs, linker scripts, and HALs (riscv64, aarch64, x86_64)
-trainer/    Zero-library C++20 NEAT trainer (shares core physics natively)
+src/
+  core/     Portable freestanding C++20 (gfx, math, track, car, neat_rt, main)
+  drivers/  Shared bare-metal drivers (ramfb, virtio_kbd)
+  arch/     Per-CPU boot stubs, linker scripts, and HALs (riscv64, aarch64, x86_64)
+  trainer/  Zero-library C++20 NEAT trainer (shares core physics natively)
 assets/     Embedded champion blob (champion.neat), icon, and screenshots
 ```
 
